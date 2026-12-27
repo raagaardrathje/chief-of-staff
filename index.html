@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="da" data-theme="creme">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Siden må kun læse sin egen datafil. Den kan ikke sende noget ud på nettet. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Chief of Staff</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2372422A'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23F5E6D3' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#F5E6D3;--panel:#FBF3E8;--soft:#EEDCC5;--ink:#2B1A11;--muted:#72422A;--line:#D6B89A;--accent:#72422A;--accent-ink:#fff;--bad:#A3361F;--ok:#2F6B3F;--warn:#7A4E0E;
+  --head:Lora,Georgia,"Times New Roman",serif;--body:Montserrat,"Segoe UI",-apple-system,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme="espresso"]{color-scheme:dark;--bg:#140D0A;--panel:#2B1A11;--soft:#3A251A;--ink:#FEFCF8;--muted:#D6B89A;--line:#4A2E24;--accent:#C17F41;--accent-ink:#140D0A;--bad:#E8A38A;--ok:#9CC5A3;--warn:#E4C7A1}
+:root[data-theme="gron"]{color-scheme:dark;--bg:#080D0B;--panel:#0F1613;--soft:#141D19;--ink:#EEE7D8;--muted:#93998F;--line:#1F2A25;--accent:#C4993D;--accent-ink:#080D0B;--bad:#D98F70;--ok:#86B592;--warn:#E8D5A8}
+:root[data-theme="rosa"]{color-scheme:dark;--bg:#3D0010;--panel:#800021;--soft:#5E0019;--ink:#FFE4D8;--muted:#E8B4BE;--line:#C24366;--accent:#FF69B4;--accent-ink:#3D0010;--bad:#FFB38A;--ok:#A9D3B4;--warn:#E8D5A8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--body);overflow-wrap:break-word}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid var(--line)}
+header strong{font:500 20px var(--head);margin-right:auto}
+.btn{border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 13px;min-height:40px;font-size:13.5px;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr)}
+nav{border-right:1px solid var(--line);padding:16px 0;min-height:calc(100vh - 65px)}
+nav a{display:flex;justify-content:space-between;align-items:center;min-height:42px;padding:8px 22px;color:var(--ink);text-decoration:none}
+nav a[aria-current]{background:var(--panel);box-shadow:inset 3px 0 0 var(--accent);font-weight:600}
+nav .n{font-size:12px;font-weight:700;background:var(--soft);border-radius:11px;padding:1px 8px}
+main{max-width:1120px;padding:28px clamp(16px,3.5vw,40px) 72px}
+h1{font:500 clamp(28px,4vw,38px)/1.15 var(--head);margin:0}
+h2{font:500 19px var(--head);margin:0}
+.sub{color:var(--muted);font-size:13.5px}
+.view{display:grid;gap:18px;margin-top:20px}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.pb{padding:12px 16px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+ul.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:12px;padding:11px 16px;border-top:1px solid var(--soft)}
+.list li:first-child{border-top:0}
+.list .t{flex:none;width:92px;color:var(--muted);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.list .m{flex:1}
+.ttl{font-weight:600}
+.pill{flex:none;align-self:flex-start;font-size:12px;font-weight:600;border-radius:9px;padding:2px 9px;background:var(--soft)}
+.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}
+.advarsel{margin-top:16px;border-left:4px solid var(--bad);background:var(--panel);padding:10px 14px;border-radius:0 8px 8px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+code{background:var(--soft);border-radius:5px;padding:2px 6px;font-size:.95em}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;min-height:0;padding:0;border-right:0;border-bottom:1px solid var(--line)}nav a{gap:8px;padding:8px 16px;white-space:nowrap}nav a[aria-current]{box-shadow:inset 0 -3px 0 var(--accent)}header{padding:10px 16px}}
+</style>
+</head>
+<body>
+<header><strong>Chief of Staff</strong><button class="btn" id="tema" type="button"></button><button class="btn primary" id="opdater" type="button">Opdater</button></header>
+<div class="layout">
+<nav aria-label="Sider" id="nav"></nav>
+<main>
+  <h1 id="hilsen">Hej</h1>
+  <div class="sub" id="status" role="status"></div>
+  <div class="advarsel" id="advarsel" role="alert" hidden></div>
+  <div class="view" id="indhold"></div>
+</main>
+</div>
+<script>window.HUB_DATA = undefined;</script>
+<script src="data/hub-data.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+/* Alt fra mails, kalender og opgaver sættes ind som ren tekst, aldrig som HTML */
+function el(tag, props, ...born){
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(props || {})) k === "class" ? n.className = v : k === "on" ? n.addEventListener("click", v) : n.setAttribute(k, v);
+  n.append(...born.filter(b => b !== null && b !== undefined && b !== ""));
+  return n;
+}
+const liste = x => Array.isArray(x) ? x.filter(y => y && typeof y === "object") : [];
+const link = u => { try { const x = new URL(u); return x.protocol === "https:" ? x.href : null; } catch { return null; } };
+const titel = (tekst, url) => { const u = link(url); return el("div", {class:"ttl"}, u ? el("a", {href:u, target:"_blank", rel:"noopener noreferrer"}, String(tekst || "(uden titel)")) : String(tekst || "(uden titel)")); };
+const dagNr = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const plus = n => { const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate() + n); return d; };
+const fmt = (d, o) => new Intl.DateTimeFormat("da-DK", o).format(d);
+const klok = d => fmt(d, {hour:"2-digit", minute:"2-digit"});
+const pæn = s => { const d = new Date(s + "T12:00:00"); return isNaN(d) ? String(s) : fmt(d, {weekday:"short", day:"numeric", month:"short"}); };
+
+const D = window.HUB_DATA && typeof window.HUB_DATA === "object" ? window.HUB_DATA : null;
+const kilder = (D && D.kilder) || {};
+const har = k => kilder[k] === "ok" || kilder[k] === "fejl";
+const kal = D ? liste(D.kalender) : [], mails = D ? liste(D.mails) : [], opg = D ? liste(D.opgaver) : [], top3 = D ? liste(D.top3).slice(0,3) : [];
+const idag = dagNr(new Date());
+const aktuelle = opg.filter(o => o.slutdato);
+const forfaldne = aktuelle.filter(o => o.slutdato < idag), iDag = aktuelle.filter(o => o.slutdato === idag), senere = aktuelle.filter(o => o.slutdato > idag);
+const BUNKER = [["handling","Kræver handling"],["orientering","Til orientering"],["vent","Kan vente"],["usorteret","Ikke sorteret"]];
+const bunke = m => BUNKER.some(b => b[0] === m.bunke) ? m.bunke : "usorteret";
+let dag = 0, filter = "alle";
+
+const panel = (navn, sub, indhold, knapper) => el("section", {class:"panel"}, el("div", {class:"ph"}, el("div", {}, el("h2", {}, navn), sub ? el("div", {class:"sub"}, sub) : null), knapper || null), indhold);
+const tom = t => el("div", {class:"pb sub"}, t);
+const ul = (rækker, t) => rækker.length ? el("ul", {class:"list"}, ...rækker) : tom(t);
+const fejl = k => kilder[k] === "fejl" ? el("div", {class:"pb bad"}, "Kunne ikke hentes sidst. Tallene kan mangle.") : null;
+const blok = (...x) => el("div", {}, ...x);
+
+function kalender(){
+  const d = plus(dag), nr = dagNr(d);
+  const start = m => new Date(m.start), slut = m => new Date(m.slut || m.start);
+  const rammer = m => { if (m.heldags){ const a = String(m.start).slice(0,10), b = String(m.slut || "").slice(0,10); return a === nr || (a < nr && nr < b); }
+    return !isNaN(start(m)) && dagNr(start(m)) <= nr && nr <= dagNr(new Date(Math.max(start(m), slut(m) - 1))); };
+  const r = kal.filter(rammer).sort((a,b) => (b.heldags ? 1 : 0) - (a.heldags ? 1 : 0) || start(a) - start(b))
+    .map(m => el("li", {}, el("div", {class:"t"}, m.heldags ? "Hele dagen" : klok(start(m)) + "-" + klok(slut(m))), el("div", {class:"m"}, titel(m.titel, m.link), m.sted ? el("div", {class:"sub"}, String(m.sted)) : null)));
+  const gå = n => () => { dag = Math.max(0, Math.min(6, n)); tegn(); };
+  const frem = el("button", {class:"btn", type:"button", "aria-label":"Næste dag", on:gå(dag+1)}, "›"), til = el("button", {class:"btn", type:"button", "aria-label":"Forrige dag", on:gå(dag-1)}, "‹");
+  frem.disabled = dag === 6; til.disabled = dag === 0;
+  return panel(dag ? "Kalender " + fmt(d, {weekday:"long", day:"numeric", month:"long"}) : "Kalender i dag", "", blok(fejl("kalender"), ul(r, "Ingen aftaler.")), el("div", {class:"row"}, til, frem));
+}
+const opgave = o => el("li", {}, el("div", {class:"m"}, titel(o.titel, o.link), o.projekt ? el("div", {class:"sub"}, String(o.projekt)) : null),
+  o.prioritet === 1 ? el("span", {class:"pill"}, "p1") : null,
+  el("span", {class:"pill " + (o.slutdato < idag ? "bad" : o.slutdato === idag ? "warn" : "")}, (o.slutdato === idag ? "I dag" : pæn(o.slutdato)) + (o.tid ? " " + o.tid : "")));
+
+const SIDER = {
+  idag: {navn:"I dag", vis:() => true, tegn(){
+    const v = [];
+    if (har("kalender")) v.push(kalender());
+    v.push(panel("Dagens 3 vigtigste", "Valgt af Claude ved sidste opdatering", ul(top3.map((x,i) => el("li", {}, el("div", {class:"t", style:"width:22px"}, String(i+1)), el("div", {class:"m"}, titel(x.titel, x.link), x.hvorfor ? el("div", {class:"sub"}, String(x.hvorfor)) : null))), "Ingen valgt endnu.")));
+    const ud = [el("div", {class:"two"}, ...v)];
+    if (har("opgaver")) ud.push(panel("Forfaldne og i dag", "", blok(fejl("opgaver"), ul([...forfaldne, ...iDag].map(opgave), "Ingen opgaver med slutdato i dag."))));
+    return ud; }},
+  indbakke: {navn:"Indbakke", vis:() => har("mail"), tal:() => mails.filter(m => bunke(m) === "handling").length, tegn(){
+    const valg = [["alle","Alle"], ...BUNKER].map(([k,n]) => el("button", {class:"btn chip", type:"button", "aria-pressed":String(filter === k), on:() => { filter = k; tegn(); }}, n + " (" + (k === "alle" ? mails.length : mails.filter(m => bunke(m) === k).length) + ")"));
+    const r = mails.filter(m => filter === "alle" || bunke(m) === filter).map(m => { const d = new Date(m.modtaget), b = bunke(m);
+      return el("li", {}, el("div", {class:"m"}, el("div", {class:"sub"}, String(m.fra || "") + (m.ulaest ? " · ulæst" : "")), titel(m.emne, m.link), m.hvorfor ? el("div", {class:"sub"}, String(m.hvorfor)) : null),
+        el("div", {class:"row", style:"flex-direction:column;align-items:flex-end;gap:4px"}, el("span", {class:"sub"}, isNaN(d) ? "" : dagNr(d) === idag ? klok(d) : fmt(d, {day:"numeric", month:"short"})), el("span", {class:"pill " + (b === "handling" ? "bad" : b === "vent" ? "ok" : "")}, BUNKER.find(x => x[0] === b)[1]))); });
+    return [el("div", {class:"chips"}, ...valg), panel("Nyeste mails", "Sorteret af Claude ud fra afsender, emne og de første linjer", blok(fejl("mail"), ul(r, "Ingen mails her.")))]; }},
+  opgaver: {navn:"Opgaver", vis:() => har("opgaver"), tal:() => forfaldne.length, tegn(){
+    return [fejl("opgaver") || "", panel("Forfaldne", "", ul(forfaldne.map(opgave), "Ingen forfaldne opgaver.")), panel("I dag", "", ul(iDag.map(opgave), "Ingen opgaver i dag.")), panel("De næste dage", "Op til syv dage frem fra sidste opdatering", ul(senere.map(opgave), "Ingen kommende opgaver.")), el("div", {class:"sub"}, "Kryds opgaver af i Todoist. Hubben læser kun.")]; }}
+};
+function advar(t){ $("advarsel").hidden = false; $("advarsel").textContent = t; }
+function tegn(){
+  let side = location.hash.slice(1);
+  if (!Object.hasOwn(SIDER, side) || !D || !SIDER[side].vis()) side = "idag";
+  if (!D){
+    $("hilsen").textContent = "Velkommen";
+    $("status").textContent = "Hubben er tom, indtil den er sat op.";
+    $("indhold").replaceChildren(panel("Sådan kommer du i gang", "", el("div", {class:"pb"}, el("ol", {}, el("li", {}, "Åbn denne mappe i Claude Code."), el("li", {}, "Skriv ", el("code", {}, "/opsaet"), " og svar på spørgsmålene."), el("li", {}, "Genindlæs siden, når Claude er færdig.")), el("p", {class:"sub"}, "Har du allerede sat den op, kan datafilen være beskadiget. Skriv /opdater i Claude."))));
+    return;
+  }
+  $("nav").replaceChildren(...Object.entries(SIDER).filter(([,s]) => s.vis()).map(([k,s]) => { const n = s.tal ? s.tal() : 0; const a = el("a", {href:"#"+k}, s.navn, n ? el("span", {class:"n"}, String(n)) : null); if (k === side) a.setAttribute("aria-current","page"); return a; }));
+  $("indhold").replaceChildren(...SIDER[side].tegn());
+}
+if (D){
+  const t = new Date().getHours(), navn = D.navn ? ", " + D.navn : "";
+  $("hilsen").textContent = (t < 10 ? "God morgen" : t < 17 ? "Hej" : "God aften") + navn;
+  const o = new Date(D.opdateret);
+  $("status").textContent = isNaN(o) ? "Tidspunkt for sidste opdatering mangler." : "Opdateret " + fmt(o, {weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"});
+  if (isNaN(o) || dagNr(o) !== idag) advar("Tallene er ikke fra i dag. Skriv /opdater i Claude for at hente nye.");
+}
+$("opdater").onclick = () => { if (D) $("status").textContent = "Skriv /opdater i Claude, og genindlæs siden bagefter."; else $("status").textContent = "Skriv /opsaet i Claude først."; };
+const TEMAER = [["creme","Creme"],["espresso","Espresso"],["gron","Grøn"],["rosa","Rosa"]];
+let tema = 0; try { tema = Math.max(0, TEMAER.findIndex(x => x[0] === localStorage.getItem("hub-tema"))); } catch {}
+function saetTema(){ document.documentElement.dataset.theme = TEMAER[tema][0]; $("tema").textContent = "Tema: " + TEMAER[tema][1]; try { localStorage.setItem("hub-tema", TEMAER[tema][0]); } catch {} }
+$("tema").onclick = () => { tema = (tema + 1) % TEMAER.length; saetTema(); };
+saetTema(); addEventListener("hashchange", tegn); tegn();
+</script>
+</body>
+</html>
